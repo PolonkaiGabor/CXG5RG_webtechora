@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saját Audio lejátszó</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #222;
+        }
+        header {
+            background-color: #e8f1fc;
+            padding: 15px 20px;
+            border-bottom: 2px solid #8ab4f8;
+            margin-bottom: 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        audio {
+            width: 480px;
+            max-width: 100%;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .vezerlo-sor {
+            margin-bottom: 12px;
+        }
+        .csoport {
+            display: inline-block;
+            margin-right: 16px;
+        }
+        button {
+            width: 48px;
+            height: 44px;
+            background-color: #cde0fc;
+            border: 2px solid #555;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+        button:hover {
+            background-color: #b4d0fa;
+        }
+        footer {
+            margin-top: 30px;
+            padding: 12px 20px;
+            background-color: #f4f4f4;
+            border-top: 1px solid #ccc;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Kedvenc zene lejátszása - CXG5RG</h1>
+</header>
+
+<main>
+    <audio id="sajatZene" controls>
+        <source src="zene.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="pozitivHang" src="yes.mp3"></audio>
+    <audio id="negativHang" src="no.mp3"></audio>
+
+    <div class="vezerlo-sor">
+        <div class="csoport">
+            <button type="button" title="Lejátszás / Szünet" onclick="lejatszasSzunet()">&#9199;</button>
+        </div>
+        <div class="csoport">
+            <button type="button" title="Pozitív effekt" onclick="effektLejatszas('pozitivHang')">&#128077;</button>
+            <button type="button" title="Negatív effekt" onclick="effektLejatszas('negativHang')">&#128078;</button>
+        </div>
+    </div>
+
+    <div class="vezerlo-sor">
+        <div class="csoport">
+            <button type="button" title="Néma" onclick="hangeroBeallit(0)">&#128263;</button>
+            <button type="button" title="Halk" onclick="hangeroBeallit(0.2)">&#128265;</button>
+            <button type="button" title="Hangos" onclick="hangeroBeallit(1)">&#128266;</button>
+        </div>
+        <div class="csoport">
+            <button type="button" title="Nagyon lassú (0.5x)" onclick="sebessegBeallit(0.5)">0.5x</button>
+            <button type="button" title="Lassú (0.75x)" onclick="sebessegBeallit(0.75)">&#9194;</button>
+            <button type="button" title="Normál (1x)" onclick="sebessegBeallit(1)">&#9655;</button>
+            <button type="button" title="Gyorsabb (1.5x)" onclick="sebessegBeallit(1.5)">&#9193;</button>
+            <button type="button" title="Nagyon gyors (2x)" onclick="sebessegBeallit(2)">&raquo;</button>
+        </div>
+    </div>
+
+    <div class="vezerlo-sor">
+        <button type="button" title="Befejeződött-e" onclick="befejezodottE()">&#10003;</button>
+        <button type="button" title="Audió hossza (mp)" onclick="audioHossza()">&#9201;</button>
+        <button type="button" title="Jelenlegi pozíció" onclick="jelenlegiPozicio()">&#128339;</button>
+        <button type="button" title="Ugrás másfél perchez (90 mp)" onclick="ugrasMasfelPerchez()">90</button>
+    </div>
+</main>
+
+<footer>
+    <p><strong>Forrás megjelölése:</strong> <a href="https://www.youtube.com/watch?v=tx0XR580T8I" target="_blank">https://www.youtube.com/watch?v=tx0XR580T8I</a></p>
+</footer>
+
+<script>
+    const zene = document.getElementById("sajatZene");
+
+    zene.addEventListener("ended", function () {
+        alert("VÉGE");
+    });
+
+    function lejatszasSzunet() {
+        if (zene.paused) {
+            zene.play();
+        } else {
+            zene.pause();
+        }
+    }
+
+    function effektLejatszas(id) {
+        const effekt = document.getElementById(id);
+        effekt.currentTime = 0;
+        effekt.play();
+    }
+
+    function hangeroBeallit(ertek) {
+        zene.muted = false;
+        zene.volume = ertek;
+    }
+
+    function sebessegBeallit(sebesseg) {
+        zene.playbackRate = sebesseg;
+    }
+
+    function befejezodottE() {
+        alert("Befejeződött-e: " + zene.ended);
+    }
+
+    function audioHossza() {
+        alert("Audió hossza (mp): " + zene.duration);
+    }
+
+    function jelenlegiPozicio() {
+        alert("Jelenlegi pozíció (mp): " + zene.currentTime);
+    }
+
+    function ugrasMasfelPerchez() {
+        zene.currentTime = 90;
+    }
+</script>
+
+</body>
+</html>
