@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Videó lejátszása</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                color: #222;
+            }
+            header {
+                background-color: #f0f0f0;
+                padding: 14px 20px;
+                border-bottom: 2px solid #ccc;
+                margin-bottom: 20px;
+            }
+            header h1 {
+                margin: 0;
+                font-size: 24px;
+            }
+            video {
+                width: 500px;
+                max-width: 100%;
+                display: block;
+                margin-bottom: 18px;
+            }
+            .vezerlo-sor {
+                margin-bottom: 12px;
+            }
+            .csoport {
+                display: inline-block;
+                margin-right: 18px;
+            }
+            button {
+                padding: 5px 10px;
+                margin-right: 4px;
+                font-size: 13px;
+                cursor: pointer;
+            }
+            hr {
+                border: 0;
+                border-top: 2px solid #bbb;
+                margin: 25px 0 15px 0;
+            }
+            footer {
+                background-color: #f9f9f9;
+                padding: 12px 20px;
+                border-top: 1px solid #ddd;
+                text-align: right;
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <header>
+            <h1>Videó lejátszása_CXG5RG</h1>
+        </header>
+
+        <main>
+            <video id="videoLejatszo" width="500" controls>
+                <source src="CXG5RG_video.mp4" type="video/mp4">
+            </video>
+
+            <div class="vezerlo-sor">
+                <div class="csoport">
+                    <button type="button" onclick="inditas()">indítás</button>
+                    <button type="button" onclick="leallitas()">leállítás</button>
+                </div>
+                <div class="csoport">
+                    <button type="button" onclick="inditasLeallitas()">indítás / leállítás</button>
+                </div>
+            </div>
+
+            <div class="vezerlo-sor">
+                <div class="csoport">
+                    <button type="button" onclick="hangero(0)">néma</button>
+                    <button type="button" onclick="hangero(0.2)">halk</button>
+                    <button type="button" onclick="hangero(1)">hangos</button>
+                </div>
+                <div class="csoport">
+                    <button type="button" onclick="sebesseg(0.5)">nagyon lassú</button>
+                    <button type="button" onclick="sebesseg(0.75)">lassú</button>
+                    <button type="button" onclick="sebesseg(1)">normál</button>
+                    <button type="button" onclick="sebesseg(1.5)">gyorsabb</button>
+                    <button type="button" onclick="sebesseg(2)">nagyon gyors</button>
+                </div>
+            </div>
+
+            <div class="vezerlo-sor">
+                <div class="csoport">
+                    <button type="button" onclick="meret(320)">kicsi</button>
+                    <button type="button" onclick="meret(500)">normál</button>
+                    <button type="button" onclick="meret(720)">nagy</button>
+                </div>
+                <div class="csoport">
+                    <button type="button" onclick="befejezodottE()">befejeződött-e</button>
+                    <button type="button" onclick="videoHossza()">videó hossza (mp)</button>
+                    <button type="button" onclick="jelenlegiPozicio()">jelenlegi pozíció</button>
+                </div>
+            </div>
+        </main>
+
+        <hr>
+
+        <footer>
+            Forrás: <a href="http://www.w3schools.com/html/html5_video.asp" target="_blank">http://www.w3schools.com/html/html5_video.asp</a>
+        </footer>
+
+        <script>
+            const video = document.getElementById("videoLejatszo");
+
+            function inditas() {
+                video.play();
+            }
+
+            function leallitas() {
+                video.pause();
+            }
+
+            function inditasLeallitas() {
+                if (video.paused) {
+                    video.play();
+                } else {
+                    video.pause();
+                }
+            }
+
+            function hangero(ertek) {
+                video.muted = false;
+                video.volume = ertek;
+            }
+
+            function sebesseg(ertek) {
+                video.playbackRate = ertek;
+            }
+
+            function meret(szelesseg) {
+                video.width = szelesseg;
+            }
+
+            function befejezodottE() {
+                alert("Befejeződött-e: " + video.ended);
+            }
+
+            function videoHossza() {
+                alert("Videó hossza (mp): " + video.duration);
+            }
+
+            function jelenlegiPozicio() {
+                alert("Jelenlegi pozíció (mp): " + video.currentTime);
+            }
+        </script>
+
+    </body>
+</html>

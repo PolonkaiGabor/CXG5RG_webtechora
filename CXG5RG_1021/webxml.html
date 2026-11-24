@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Webes adatkezelő környezetek</title>
+        <style>
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                color: #ffffff;
+                background-color: #1f5aa6;
+                background-image:
+                        linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+                background-size: 36px 36px;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+            header img {
+                width: 100%;
+                height: 240px;
+                object-fit: cover;
+                display: block;
+            }
+            nav {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                text-align: center;
+                padding: 18px 0;
+            }
+            nav a {
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: bold;
+                text-decoration: underline;
+            }
+            main {
+                flex: 1;
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                gap: 30px;
+                padding: 10px 35px;
+                align-items: center;
+            }
+            .kurzus-info h2 {
+                margin-top: 0;
+                font-size: 20px;
+            }
+            .kurzus-info p {
+                margin: 4px 0;
+                font-size: 14px;
+            }
+            .kurzus-info h3 {
+                margin-top: 18px;
+                margin-bottom: 8px;
+                font-size: 16px;
+            }
+            .kurzus-info ul {
+                margin: 0;
+                padding-left: 22px;
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            .kurzus-kep {
+                background-color: #ffffff;
+                padding: 25px;
+                text-align: center;
+            }
+            .kurzus-kep img {
+                max-width: 100%;
+                height: auto;
+                display: block;
+                margin: 0 auto;
+            }
+            footer {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                align-items: end;
+                padding: 15px 30px;
+                font-size: 13px;
+            }
+            footer .forras a {
+                color: #ffffff;
+            }
+            footer .hallgato {
+                text-align: center;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+
+        <header>
+            <a href="kezdolap.html">
+                <img src="iit.jpg" alt="Informatikai Intézet">
+            </a>
+        </header>
+
+        <nav>
+            <a href="database.html">Adatbázis rendszerek</a>
+            <a href="webtech.html">Web technológiák 1</a>
+            <a href="webxml.html">Webes adatkezelő környezetek</a>
+        </nav>
+
+        <main>
+            <section class="kurzus-info">
+                <h2>Webes adatkezelő környezetek</h2>
+                <p>Oktató: Dr. Bednarik László</p>
+                <p>Kredit: 5</p>
+
+                <h3>Tematika</h3>
+                <ul>
+                    <li>XML kialakulása, XML szabvány elemei.</li>
+                    <li>XDM modell elemei, XDM modell készítése.</li>
+                    <li>XMLSchema elemek áttekintése, tervezési módszertan.</li>
+                    <li>JSON modell elemei, JSON séma kezelése.</li>
+                    <li>JSON API programozása. YAML programozása.</li>
+                    <li>A DOM API szabvány, alkalmazása.</li>
+                    <li>Az XSLT transzformációs szabvány.</li>
+                    <li>XPath szabvány elemei.</li>
+                    <li>InfoSet, XDM, XInclude szabványok.</li>
+                    <li>Kliens oldali adatperzisztencia lehetőségei.</li>
+                    <li>Értékelés.</li>
+                </ul>
+            </section>
+
+            <div class="kurzus-kep">
+                <img src="json_schema.png" alt="JSON Schema">
+            </div>
+        </main>
+
+        <footer>
+            <div class="forras">
+                Forrás:<br>
+                <a href="https://nicholaszhan.com/" target="_blank">https://nicholaszhan.com/</a>
+            </div>
+            <div class="hallgato">Polonkai Gábor, CXG5RG, 2026</div>
+            <div></div>
+        </footer>
+
+    </body>
+</html>

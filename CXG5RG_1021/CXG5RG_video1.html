@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Videó lejátszása - Google Icons</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                color: #222;
+            }
+            header {
+                background-color: #e8f1fc;
+                padding: 14px 20px;
+                border-bottom: 2px solid #8ab4f8;
+                margin-bottom: 20px;
+            }
+            header h1 {
+                margin: 0;
+                font-size: 22px;
+            }
+            video {
+                width: 520px;
+                max-width: 100%;
+                display: block;
+                margin-bottom: 20px;
+            }
+            .vezerlo-grid {
+                display: grid;
+                grid-template-columns: repeat(8, 52px);
+                gap: 10px;
+                margin-bottom: 25px;
+            }
+            button {
+                width: 52px;
+                height: 46px;
+                background-color: #d2e3fc;
+                border: 2px solid #444;
+                border-radius: 10px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            button:hover {
+                background-color: #aecbfa;
+            }
+            .material-symbols-outlined {
+                font-size: 24px;
+            }
+            footer {
+                background-color: #f4f4f4;
+                padding: 12px 20px;
+                border-top: 1px solid #ccc;
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <header>
+            <h1>Saját videó lejátszása - CXG5RG</h1>
+        </header>
+
+        <main>
+            <video id="sajatVideo" width="520" controls>
+                <source src="CXG5RG_video1.mp4" type="video/mp4">
+            </video>
+
+            <div class="vezerlo-grid">
+                <button type="button" title="Indítás" onclick="inditas()">
+                    <span class="material-symbols-outlined">play_arrow</span>
+                </button>
+                <button type="button" title="Leállítás" onclick="leallitas()">
+                    <span class="material-symbols-outlined">pause</span>
+                </button>
+                <button type="button" title="Indítás / Leállítás" onclick="inditasLeallitas()">
+                    <span class="material-symbols-outlined">play_pause</span>
+                </button>
+                <button type="button" title="Néma" onclick="hangero(0)">
+                    <span class="material-symbols-outlined">volume_off</span>
+                </button>
+                <button type="button" title="Halk" onclick="hangero(0.2)">
+                    <span class="material-symbols-outlined">volume_down</span>
+                </button>
+                <button type="button" title="Hangos" onclick="hangero(1)">
+                    <span class="material-symbols-outlined">volume_up</span>
+                </button>
+                <button type="button" title="Nagyon lassú" onclick="sebesseg(0.5)">
+                    <span class="material-symbols-outlined">slow_motion_video</span>
+                </button>
+                <button type="button" title="Lassú" onclick="sebesseg(0.75)">
+                    <span class="material-symbols-outlined">fast_rewind</span>
+                </button>
+
+                <button type="button" title="Normál sebesség" onclick="sebesseg(1)">
+                    <span class="material-symbols-outlined">speed</span>
+                </button>
+                <button type="button" title="Gyorsabb" onclick="sebesseg(1.5)">
+                    <span class="material-symbols-outlined">fast_forward</span>
+                </button>
+                <button type="button" title="Nagyon gyors" onclick="sebesseg(2)">
+                    <span class="material-symbols-outlined">double_arrow</span>
+                </button>
+                <button type="button" title="Kicsi méret" onclick="meret(320)">
+                    <span class="material-symbols-outlined">photo_size_select_small</span>
+                </button>
+                <button type="button" title="Normál méret" onclick="meret(520)">
+                    <span class="material-symbols-outlined">aspect_ratio</span>
+                </button>
+                <button type="button" title="Nagy méret" onclick="meret(740)">
+                    <span class="material-symbols-outlined">open_in_full</span>
+                </button>
+                <button type="button" title="Befejeződött-e" onclick="befejezodottE()">
+                    <span class="material-symbols-outlined">check_circle</span>
+                </button>
+                <button type="button" title="Videó hossza (mp)" onclick="videoHossza()">
+                    <span class="material-symbols-outlined">timer</span>
+                </button>
+                <button type="button" title="Jelenlegi pozíció" onclick="jelenlegiPozicio()">
+                    <span class="material-symbols-outlined">schedule</span>
+                </button>
+            </div>
+        </main>
+
+        <footer>
+            <strong>Forrás:</strong> <a href="https://www.youtube.com/watch?v=QMpWkkqX1eM" target="_blank">https://www.youtube.com/watch?v=QMpWkkqX1eM</a>
+        </footer>
+
+        <script>
+            const video = document.getElementById("sajatVideo");
+
+            function inditas() {
+                video.play();
+            }
+
+            function leallitas() {
+                video.pause();
+            }
+
+            function inditasLeallitas() {
+                if (video.paused) {
+                    video.play();
+                } else {
+                    video.pause();
+                }
+            }
+
+            function hangero(ertek) {
+                video.muted = false;
+                video.volume = ertek;
+            }
+
+            function sebesseg(ertek) {
+                video.playbackRate = ertek;
+            }
+
+            function meret(szelesseg) {
+                video.width = szelesseg;
+            }
+
+            function befejezodottE() {
+                alert("Befejeződött-e: " + video.ended);
+            }
+
+            function videoHossza() {
+                alert("Videó hossza (mp): " + video.duration);
+            }
+
+            function jelenlegiPozicio() {
+                alert("Jelenlegi pozíció (mp): " + video.currentTime);
+            }
+        </script>
+
+    </body>
+</html>

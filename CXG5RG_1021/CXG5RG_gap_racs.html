@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CSS gap - Rácsos elrendezés</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+            .leiras {
+                color: #c0392b;
+                font-size: 20px;
+                font-weight: bold;
+                margin-bottom: 16px;
+            }
+            .grid-kontener {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px 50px;
+                background-color: #d66bc7;
+                border: 2px solid #000;
+                padding: 10px;
+            }
+            .grid-elem {
+                background-color: #ffff00;
+                border: 1px solid #000;
+                padding: 25px 15px;
+                font-size: 18px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <h1>A gap tulajdonság rács segítségével</h1>
+        <p>A gap tulajdonsággal adhatjuk meg a sorok és oszlopok közötti távolságot.</p>
+        <p class="leiras">A rácsnak a sorai között 20 px, az oszlopai között pedig 50 px a távolság.</p>
+
+        <div class="grid-kontener">
+            <div class="grid-elem">1</div>
+            <div class="grid-elem">2</div>
+            <div class="grid-elem">3</div>
+            <div class="grid-elem">4</div>
+            <div class="grid-elem">5</div>
+            <div class="grid-elem">6</div>
+            <div class="grid-elem">7</div>
+            <div class="grid-elem">8</div>
+            <div class="grid-elem">9</div>
+        </div>
+
+    </body>
+</html>
