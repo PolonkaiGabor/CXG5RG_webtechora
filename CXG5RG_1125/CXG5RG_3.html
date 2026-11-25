@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery feladatok</title>
+    <script src="jquery-3.7.1.js"></script>
+    <script src="3.js"></script>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 20px;
+        }
+        #fejlec {
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        #katt1, #katt2 {
+            cursor: pointer;
+        }
+        #urlap {
+            margin: 20px 0 15px 15px;
+        }
+        .mezo-sor {
+            margin-bottom: 10px;
+        }
+        .mezo-sor label {
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 4px;
+        }
+        .mezo-sor input {
+            padding: 3px 5px;
+            width: 180px;
+            border: 2px solid #999999;
+            border-radius: 2px;
+            outline: none;
+        }
+        #jelentkezesBtn {
+            margin-left: 15px;
+            padding: 3px 10px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2 id="fejlec">jQuery feladatok</h2>
+
+<p id="p1">A jQuery egy JavaScript programozói könyvtár, amelyet John Resig kezdett fejleszteni. <strong id="katt1">Kattints ide</strong>, és eltűnik!</p>
+<p id="p2">Elterjedtnek tekinthető, segítségével könnyen bejárható egy HTML oldal DOM-ja. <strong id="katt2">Kattints ide duplán</strong>, és eltűnik!</p>
+
+<form id="urlap">
+    <div class="mezo-sor">
+        <label for="nev">Név:</label>
+        <input type="text" id="nev" name="nev">
+    </div>
+    <div class="mezo-sor">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email">
+    </div>
+    <div class="mezo-sor">
+        <label for="jelszo">Jelszó:</label>
+        <input type="password" id="jelszo" name="jelszo">
+    </div>
+</form>
+
+<button type="button" id="jelentkezesBtn">Jelentkezés</button>
+
+</body>
+</html>

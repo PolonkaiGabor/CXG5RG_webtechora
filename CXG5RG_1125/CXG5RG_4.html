@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery feladatok</title>
+    <script src="jquery-3.7.1.js"></script>
+    <script src="CXG5RG_4.js"></script>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 20px;
+        }
+        .gomb-sor {
+            margin: 12px 0;
+        }
+        button {
+            padding: 2px 8px;
+            margin-right: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        #urlap {
+            background-color: #a8c6fa;
+            border: 1px solid #8aa4d6;
+            padding: 15px;
+            width: 280px;
+            margin: 15px 0;
+        }
+        #urlap h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-weight: normal;
+        }
+        .mezo-sor {
+            margin-bottom: 10px;
+        }
+        .mezo-sor label {
+            display: inline-block;
+            width: 55px;
+            font-size: 14px;
+        }
+        .mezo-sor input {
+            width: 180px;
+            padding: 2px 4px;
+            border: 1px solid #777;
+            background-color: #ffffff;
+        }
+        #urlap button[type="submit"] {
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>jQuery feladatok</h2>
+
+<p><strong>A jQuery egy JavaScript programozói könyvtár, amelyet John Resig kezdett fejleszteni.</strong></p>
+<p>Elterjedtnek tekinthető, segítségével könnyen bejárható egy HTML oldal DOM-ja.</p>
+<p>Effekteket és animációt adhatunk HTML elemeinkhez. Számos plugint írtak hozzá.</p>
+
+<div class="gomb-sor">
+    <button type="button" id="pElrejt">Elrejt</button>
+    <button type="button" id="pMegjelenit">Megjelenít</button>
+    <button type="button" id="pKapcsol">Ki/Bekapcsol</button>
+</div>
+
+<form id="urlap">
+    <h3>Űrlap</h3>
+    <div class="mezo-sor">
+        <label for="nev">Név:</label>
+        <input type="text" id="nev" name="nev">
+    </div>
+    <div class="mezo-sor">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+    </div>
+    <div class="mezo-sor">
+        <label for="jelszo">Jelszó:</label>
+        <input type="password" id="jelszo" name="jelszo">
+    </div>
+    <button type="submit">Jelentkezés</button>
+</form>
+
+<div class="gomb-sor">
+    <button type="button" id="op01">Áttetszőség = 0.1</button>
+    <button type="button" id="op05">Áttetszőség = 0.5</button>
+    <button type="button" id="op08">Áttetszőség = 0.8</button>
+</div>
+
+<div class="gomb-sor">
+    <button type="button" id="fElrejt">Elrejt</button>
+    <button type="button" id="fMegjelenit">Megjelenít</button>
+    <button type="button" id="fKapcsol">Ki/Bekapcsol</button>
+</div>
+
+</body>
+</html>

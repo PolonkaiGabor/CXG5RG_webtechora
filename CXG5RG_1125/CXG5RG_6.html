@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery feladat</title>
+    <script src="jquery-3.7.1.js"></script>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 20px;
+        }
+        h2 {
+            margin-bottom: 15px;
+        }
+        .sor {
+            margin-bottom: 12px;
+        }
+        label.mezo-cimke {
+            font-weight: bold;
+            display: inline-block;
+            width: 25px;
+        }
+        input[type="text"] {
+            background-color: #a8c6fa;
+            border: 1px solid #555;
+            padding: 3px 5px;
+            width: 130px;
+        }
+        .muveletek {
+            margin: 15px 0;
+        }
+        .muveletek label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        button {
+            padding: 3px 10px;
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+        .eredmeny-cimke {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>jQuery feladat</h2>
+<p><strong>Adjon meg két egész számot!</strong></p>
+
+<form id="szamoloForm">
+    <div class="sor">
+        <label for="szamA" class="mezo-cimke">A=</label>
+        <input type="text" id="szamA" name="szamA">
+    </div>
+
+    <div class="sor">
+        <label for="szamB" class="mezo-cimke">B=</label>
+        <input type="text" id="szamB" name="szamB">
+    </div>
+
+    <div class="muveletek">
+        <label><input type="radio" name="muvelet" value="szorzas"> A*B</label>
+        <label><input type="radio" name="muvelet" value="osztas"> A/B</label>
+        <label><input type="radio" name="muvelet" value="osszeadas"> A+B</label>
+        <label><input type="radio" name="muvelet" value="kivonas"> A-B</label>
+    </div>
+
+    <div class="sor">
+        <button type="submit" id="szamolBtn">Számol</button>
+        <span class="eredmeny-cimke">Eredmény:</span>
+        <span id="eredmeny"></span>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        $("#szamoloForm").on("submit", function (e) {
+            e.preventDefault();
+
+            const aErtek = $("#szamA").val().trim();
+            const bErtek = $("#szamB").val().trim();
+            const muvelet = $("input[name='muvelet']:checked").val();
+            const $eredmenyMezo = $("#eredmeny");
+
+            if (aErtek === "" || bErtek === "") {
+                $eredmenyMezo.css("color", "red").text("Mindkét szám megadása kötelező!");
+                return;
+            }
+
+            const egeszSzamMinta = /^-?\d+$/;
+            if (!egeszSzamMinta.test(aErtek) || !egeszSzamMinta.test(bErtek)) {
+                $eredmenyMezo.css("color", "red").text("Csak egész számokat adjon meg!");
+                return;
+            }
+
+            if (!muvelet) {
+                $eredmenyMezo.css("color", "red").text("Válasszon ki egy műveletet!");
+                return;
+            }
+
+            const a = parseInt(aErtek, 10);
+            const b = parseInt(bErtek, 10);
+            let eredmeny;
+
+            switch (muvelet) {
+                case "szorzas":
+                    eredmeny = a * b;
+                    break;
+                case "osztas":
+                    if (b === 0) {
+                        $eredmenyMezo.css("color", "red").text("Nullával nem lehet osztani!");
+                        return;
+                    }
+                    eredmeny = a / b;
+                    break;
+                case "osszeadas":
+                    eredmeny = a + b;
+                    break;
+                case "kivonas":
+                    eredmeny = a - b;
+                    break;
+            }
+
+            $eredmenyMezo.css("color", "black").text(eredmeny);
+        });
+    });
+</script>
+
+</body>
+</html>
