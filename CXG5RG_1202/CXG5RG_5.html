@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery feladatok</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="Neptunkod_5.js" defer></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .controls {
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 8px 14px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        .info-text {
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        #doboz {
+            position: relative;
+            left: 0px;
+            top: 0px;
+            width: 240px;
+            height: 120px;
+            background-color: #2c7be5;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+        footer {
+            margin-top: 240px;
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<h1>jQuery feladatok</h1>
+
+<div class="controls">
+    <button id="btnAnimacio">Animáció indítása</button>
+    <button id="btnToggle">Összecsuk/Kinyit</button>
+</div>
+
+<div class="info-text">
+    <p>Alapesetben a HTML elemek helyzete fix, nem lehet őket mozgatni.</p>
+    <p>Ha mégis mozgatni szeretnénk őket, ne felejtsük el átállítani a "position" CSS tulajdonságot "relative", "fixed" vagy "absolute" értékre!</p>
+</div>
+
+<div id="doboz">Mozgatható doboz</div>
+
+<footer>ME-PTI</footer>
+
+</body>
+</html>

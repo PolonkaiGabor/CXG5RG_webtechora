@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery UI feladatok</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+    <script src="Neptunkodui_6.js" defer></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            max-width: 800px;
+        }
+        section {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 6px;
+        }
+        #sortableList {
+            list-style-type: none;
+            padding: 0;
+            width: 320px;
+        }
+        #sortableList li {
+            margin: 6px 0;
+            padding: 10px;
+            background: #f4f6f9;
+            border: 1px solid #bbb;
+            cursor: move;
+        }
+        #dragBox {
+            width: 180px;
+            height: 80px;
+            background: #198754;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 12px;
+            border-radius: 5px;
+            cursor: grab;
+        }
+    </style>
+</head>
+<body>
+
+<h1>jQuery UI gyakorló feladatok</h1>
+
+<section id="feladat1">
+    <h2>1. Feladat: Rendezhető teendőlista és mozgatható doboz</h2>
+    <input type="text" id="ujElemInput" placeholder="Új feladat neve...">
+    <button id="btnHozzaad">Hozzáadás</button>
+    <button id="btnKozepre">Doboz igazítása (Utility: position)</button>
+
+    <ul id="sortableList">
+        <li class="ui-state-default">Node.js szerver indítása</li>
+        <li class="ui-state-default">MongoDB adatok importálása</li>
+        <li class="ui-state-default">jQuery UI tesztelése</li>
+    </ul>
+
+    <div id="dragBox">Húzz el bárhová!</div>
+</section>
+
+<section id="feladat2">
+    <h2>2. Feladat: Harmonika panel és határidő-választó</h2>
+
+    <div id="accordion">
+        <h3>Node.js & Express</h3>
+        <div><p>Szerveroldali JavaScript futtatókörnyezet a localhost:3000 eléréséhez.</p></div>
+        <h3>MongoDB</h3>
+        <div><p>Dokumentumalapú NoSQL adatbázis aggregációs pipeline támogatással.</p></div>
+        <h3>jQuery UI</h3>
+        <div><p>Interakciók, widgetek, effektek és segédprogramok gyűjteménye.</p></div>
+    </div>
+
+    <p style="margin-top: 15px;">
+        <label for="hatarido">Beadási határidő: </label>
+        <input type="text" id="hatarido" readonly>
+        <button id="btnMegerosit">Mentés</button>
+    </p>
+</section>
+
+<div id="visszajelzesDialog" title="Sikeres mentés" style="display:none;">
+    <p id="dialogSzoveg"></p>
+</div>
+
+</body>
+</html>
